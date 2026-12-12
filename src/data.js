@@ -2,7 +2,7 @@ export const APS=[1.4,1.8,2,2.8,3.5,4,5.6,8,11,16,22]
 export const ISOS=[100,200,400,800,1600,3200,6400,12800]
 export const SHS=[1000,500,250,125,60,30,15,8,4,2]
 export const ZOOMS=[24,28,35,50,70,85]
-export const SCENES={lake:{name:'Mountain lake',fp:[.68,.5]},port:{name:'Night portrait',fp:[.5,.47]}}
+export const SCENES={lake:{name:'Mountain lake',fp:[.68,.5]},port:{name:'Night portrait',fp:[.5,.47]},forest:{name:'Forest trail',fp:[.55,.65]},street:{name:'City street',fp:[.48,.68]},macro:{name:'Macro flower',fp:[.56,.49]},architecture:{name:'Architecture',fp:[.45,.43]},beach:{name:'Beach sunset',fp:[.65,.58]},desert:{name:'Desert landscape',fp:[.72,.6]},snow:{name:'Snowy mountain',fp:[.5,.54]},wildlife:{name:'Wildlife',fp:[.48,.58]},action:{name:'Sports action',fp:[.43,.55]},stillLife:{name:'Food & still life',fp:[.5,.58]}}
 export const LENSES={
  kit:{name:'24-85mm zoom',sub:'f/3.5 kit lens',z:[0,5],min:3.5,vig:.25,ca:0,t:[1,1,1]},
  vint:{name:'50mm vintage',sub:'f/1.4 prime',z:[3,3],min:1.4,vig:.7,ca:2,t:[1.04,1,.92]},

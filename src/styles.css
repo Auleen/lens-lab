@@ -96,3 +96,60 @@ button:focus-visible,.dial:focus-visible,input:focus-visible{outline:2px solid #
 .sel select{width:100%;min-height:44px;padding:8px 10px;font:inherit;color:#e4e7ee;background:#23252b;border:1px solid #33363e;border-radius:7px;color-scheme:dark}
 .bay{grid-template-columns:1fr}
 .info h2{padding-left:10px;border-left:8px solid var(--c)}
+
+/* Game App Styles */
+.game-root{width:100vw;height:100vh;overflow:hidden;position:relative;touch-action:none}
+.three-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:1;touch-action:none}
+
+/* Walk Mode HUD */
+.walk-hud{position:fixed;inset:0;z-index:5;pointer-events:none;touch-action:none;display:flex;flex-direction:column;justify-content:space-between;padding:env(safe-area-inset-top,12px) 12px env(safe-area-inset-bottom,12px)}
+.walk-hud *{pointer-events:auto}
+.hud-top{display:flex;justify-content:space-between;align-items:flex-start}
+.hud-brand{color:#fff;text-shadow:0 2px 8px #000;font:600 14px system-ui}
+.hud-info{color:#fff;text-shadow:0 2px 8px #000;font:600 14px system-ui;text-align:right}
+.hud-info div{font-size:12px;opacity:.8;margin-top:2px}
+.crosshair{align-self:center;justify-self:center;width:28px;height:28px;border:2px solid rgba(255,255,255,.9);border-radius:50%;box-shadow:0 0 8px rgba(0,0,0,.5);pointer-events:none}
+.walk-shutter{align-self:center;width:72px;height:72px;border-radius:50%;border:0;background:radial-gradient(circle at 35% 30%,#ff7d65,#c4281f 60%,#7c140f);box-shadow:0 0 0 5px rgba(139,143,152,.8),0 0 0 7px #4f5259,0 4px 12px rgba(0,0,0,.5);color:#fff;font:700 16px "Barlow Condensed",sans-serif;text-shadow:0 1px 2px #000;pointer-events:auto;touch-action:manipulation}
+.walk-shutter:disabled{opacity:.4}
+
+/* Joystick Overlay */
+.joystick-overlay{position:fixed;z-index:4;pointer-events:none}
+.joystick-base{position:absolute;inset:0;border-radius:50%;border:2px solid rgba(255,255,255,.3);background:rgba(0,0,0,.2)}
+.joystick-stick{position:absolute;width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.6);box-shadow:0 2px 8px rgba(0,0,0,.4);transform:translate(-50%,-50%)}
+
+/* Camera Mode Overlay */
+.camera-overlay{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.95);display:flex;flex-direction:column;animation:slideUp .25s cubic-bezier(.16,1,.3,1)}
+@keyframes slideUp{from{transform:translateY(100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.camera-close{position:absolute;top:env(safe-area-inset-top,12px);right:12px;z-index:20;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(0,0,0,.5);color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;pointer-events:auto}
+
+/* Camera Deck adjustments for full-screen overlay */
+.camera-overlay .cam{border-radius:0;box-shadow:none;background:#0a0b0f;max-width:none;height:100vh;display:flex;flex-direction:column}
+.camera-overlay .body{display:flex;flex:1;overflow:hidden;padding:12px;gap:12px}
+.camera-overlay .bezel{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;min-height:0}
+.camera-overlay .lcd{width:100%;height:100%;max-width:100%;max-height:100%}
+.camera-overlay .lcd canvas{width:100%;height:100%;object-fit:contain}
+.camera-overlay .ctrls{width:100%;max-width:340px;flex-shrink:0;overflow-y:auto}
+.camera-overlay .dials{grid-template-columns:repeat(3,1fr);gap:12px 4px}
+.camera-overlay .dial{width:72px;height:72px}
+.camera-overlay .bay{margin-top:0;padding:12px;grid-template-columns:1fr;background:transparent;border-radius:0}
+.camera-overlay .info{background:var(--panel);border-radius:12px;padding:16px}
+.camera-overlay .dock{display:block;border-top:1px solid #2b2d33;padding-top:12px;background:#0a0b0f}
+.camera-overlay .ruler{margin-bottom:8px}
+.camera-overlay .tabs{flex-wrap:wrap}
+.camera-overlay .tabs button:not(.shutter){min-width:calc(33.33% - 4px)}
+.camera-overlay .roll{padding:12px;background:#0a0b0f;border-top:1px solid #2b2d33}
+
+/* Landscape adjustments */
+@media (orientation:landscape) and (max-height:520px){
+  .camera-overlay .body{flex-direction:row;padding:8px;gap:8px}
+  .camera-overlay .bezel{width:60vw}
+  .camera-overlay .ctrls{width:40vw;max-width:none}
+  .camera-overlay .bay{display:none}
+  .camera-overlay .dock{position:relative}
+}
+
+/* Ensure select dropdowns are visible in camera mode */
+.camera-overlay .sel select{color-scheme:dark}
+
+/* Prevent body scroll */
+body.game-active{overflow:hidden;touch-action:none}
